@@ -59,13 +59,22 @@ public class PetGame
     private static int getChoice(Scanner scanner)
     {
         String answer;
+        boolean valid;
         do
         {
             System.out.print("Enter 1-4: ");
             answer = scanner.nextLine();   // text first so abc cant crash it
+            
+            // work out if the answer is ok and save it
+            valid = answer.equals("1") || answer.equals("2") || answer.equals("3") || answer.equals("4");
+
+            //if input is not valid tell the user why
+            if (!valid)
+            {
+                System.out.println("Oops, sorry " + "'" +answer + "'" +" isn't an option. Please pick a number from the displayed menu :");
+            }
         }
-        while (!(answer.equals("1") || answer.equals("2")
-                || answer.equals("3") || answer.equals("4")));
+        while (!valid); //keep asking until they give a valid number input displayed in the menu
 
         return Integer.parseInt(answer);   // converting and then returning the number back to an integer now that we know it's 1-4
     }
