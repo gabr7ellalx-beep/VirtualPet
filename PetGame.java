@@ -15,6 +15,7 @@ public class PetGame {
         Pet myPet = new Pet(petName);
         System.out.println("Meet your new pet: " + myPet);
 
+        Activity dressUp = new DressUp(scanner);   // an activity variable holding a DressUp
         // menu loop keeps going until the user picks 4
         int choice;
         do {
@@ -24,8 +25,7 @@ public class PetGame {
             // switch = do something different for each number
             switch (choice) {
                 case 1:
-                    myPet.addXp(20);
-                    System.out.println("You played dress up! +20 xp");
+                    dressUp.doActivity(myPet);   // DressUp runs its own outfit code
                     break;
                 case 2:
                     System.out.println("Memory game coming soon!");
