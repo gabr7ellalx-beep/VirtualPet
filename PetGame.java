@@ -31,7 +31,8 @@ public class PetGame {
                     System.out.println("Memory game coming soon!");
                     break;
                 case 3:
-                    System.out.println(myPet);   // shows name, level and xp
+                    System.out.println(myPet); // shows name, level and xp
+                    System.out.println(myPet.getProgressBar());   // the bar
                     break;
                 case 4:
                     System.out.println("Bye " + playerName + "!");   // exit message

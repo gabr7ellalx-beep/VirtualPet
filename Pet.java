@@ -33,5 +33,20 @@ public class Pet {
             this.xp = this.xp - 100;
         }
     }
+    // makes the format for the xp progress bar so e.g [####------] = 40/100 XP
+public String getProgressBar() {
+    String bar = "";
+
+    // 10 spots in the bar, each one is worth 10 xp
+    for (int i = 0; i < 10; i++) {
+        if (i < this.xp / 10) {
+            bar = bar + "#";   // filled spot
+        } else {
+            bar = bar + "-";   // empty spot
+        }
+    }
+
+    return "[" + bar + "] " + this.xp + "/100 XP";
+}
 
 }
