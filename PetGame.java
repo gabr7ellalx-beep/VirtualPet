@@ -1,9 +1,9 @@
+
 import java.util.Scanner;
 
-public class PetGame
-{
-    public static void main(String[] args)
-    {
+public class PetGame {
+
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("Please enter your name: ");
@@ -17,14 +17,12 @@ public class PetGame
 
         // menu loop keeps going until the user picks 4
         int choice;
-        do
-        {
+        do {
             showMenu();
             choice = getChoice(scanner);
 
             // switch = do something different for each number
-            switch (choice)
-            {
+            switch (choice) {
                 case 1:
                     System.out.println("Dress up coming soon!");
                     break;
@@ -38,15 +36,14 @@ public class PetGame
                     System.out.println("Bye " + playerName + "!");   // exit message
                     break;
             }
-        }
-        while (choice != 4);
+        } while (choice != 4);
 
         scanner.close();
     }
 
     // just prints the menu so main doesnt get messy
-    private static void showMenu()
-    {
+    //a method
+    private static void showMenu() {
         System.out.println();
         System.out.println("What do you want to do?");
         System.out.println("1) Dress up");
@@ -56,26 +53,23 @@ public class PetGame
     }
 
     // keeps asking till they type 1-4, then turns it into a number
-    private static int getChoice(Scanner scanner)
-    {
+    // a method
+    private static int getChoice(Scanner scanner) {
         String answer;
         boolean valid;
-        do
-        {
+        do {
             System.out.print("Enter 1-4: ");
             answer = scanner.nextLine();   // text first so abc cant crash it
-            
+
             // work out if the answer is ok and save it
             valid = answer.equals("1") || answer.equals("2") || answer.equals("3") || answer.equals("4");
 
             //if input is not valid tell the user why
-            if (!valid)
-            {
-                System.out.println("Oops, sorry " + "'" +answer + "'" +" isn't an option. Please pick a number from the displayed menu :");
+            if (!valid) {
+                System.out.println("Oops, sorry " + "'" + answer + "'" + " isn't an option. Please pick a number from the displayed menu :");
             }
-        }
-        while (!valid); //keep asking until they give a valid number input displayed in the menu
+        } while (!valid); //keep asking until they give a valid number input displayed in the menu
 
-        return Integer.parseInt(answer);   // converting and then returning the number back to an integer now that we know it's 1-4
+        return Integer.parseInt(answer);   // converting the string type to an integer and returning itnow that we know it's 1-4
     }
 }
