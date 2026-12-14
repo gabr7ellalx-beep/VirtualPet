@@ -24,7 +24,8 @@ public class PetGame {
             // switch = do something different for each number
             switch (choice) {
                 case 1:
-                    System.out.println("Dress up coming soon!");
+                    myPet.addXp(20);
+                    System.out.println("You played dress up! +20 xp");
                     break;
                 case 2:
                     System.out.println("Memory game coming soon!");
