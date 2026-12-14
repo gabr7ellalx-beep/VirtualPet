@@ -4,7 +4,7 @@ import java.util.Scanner;
 public class DressUp extends Activity {
 
     private Scanner scanner;   // used to ask the player/user which outfit they want their pet to wear
-    private String[] outfits = {"Pink bow", "Tiny hat", "Cosy scarf"};   // Current outfits to pick from(will change itno categories)
+    private String[] outfits = {"Pink bow", "Tiny hat", "Cosy scarf"};   // Current outfits to pick from(will change into categories)
 
     public DressUp(Scanner scanner) {
         super("Dress up", 20);   // sends the name and xp reward up to the activity
@@ -39,6 +39,12 @@ public class DressUp extends Activity {
         }
         // outfits[choice - 1] - gets the chosen outfit from the array(minus 1 because arrays start at 0)
         System.out.println("Your pet puts on the " + outfits[choice - 1] + "! +" + getXpReward() + " XP");
-        pet.addXp(getXpReward());   // give the pet its xp to level up the progress bar
+         // give the pet its xp to level up the progress bar and find out if it levelled up
+         boolean leveledUp = pet.addXp(getXpReward());  
+         if (leveledUp) {
+            System.out.println("Level up! " + pet);
+         }
+         System.out.println(pet.getProgressBar()); //show the progress bar after every outfit
+         
     }
 }
