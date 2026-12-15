@@ -1,0 +1,7 @@
+# COMPILED JAVA FILES
+*.class
+bin/
+out/
+
+# EDITOR SETTINGS
+.vscode/
