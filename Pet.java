@@ -16,12 +16,21 @@ public class Pet {
         this.level = 1; //starts at level 1
     }
 
-    // Describes the pet as text. Java calls this automatically
+    // Describes the pet as text - Java calls this automatically
     // whenever we print a Pet object.
     @Override
     public String toString() {
         return name + " - Level " + level + " (" + xp + " XP)";
 
+    }
+
+    // Adding getters so the tests can read/access the private fields
+    public int getXp() {
+        return xp;
+    }
+
+    public int getLevel() {
+        return level;
     }
 
     // adds xp to the pet and levels it up when it gets to 100 and now says whether it levelled up
