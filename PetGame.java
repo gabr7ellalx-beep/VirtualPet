@@ -16,6 +16,7 @@ public class PetGame {
         System.out.println("Meet your new pet: " + myPet);
 
         Activity dressUp = new DressUp(scanner);   // an activity variable holding a DressUp
+        Activity feed = new Feed(scanner);   // another Activity variable, this time holding a Feed
         // menu loop keeps going until the user picks 4
         int choice;
         do {
@@ -28,7 +29,7 @@ public class PetGame {
                     dressUp.doActivity(myPet);   // DressUp runs its own outfit code
                     break;
                 case 2:
-                    System.out.println("Memory game coming soon!");
+                    feed.doActivity(myPet);   // Feed runs its own snack code
                     break;
                 case 3:
                     System.out.println(myPet); // shows name, level and xp
@@ -49,7 +50,7 @@ public class PetGame {
         System.out.println();
         System.out.println("What do you want to do?");
         System.out.println("1) Dress up");
-        System.out.println("2) Memory game");
+        System.out.println("2) Feed");
         System.out.println("3) Check progress");
         System.out.println("4) Quit");
     }
