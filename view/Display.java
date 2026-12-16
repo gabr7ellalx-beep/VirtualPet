@@ -1,4 +1,8 @@
+package view;
 // ONLY for how the display looks so the PetGame file doesnt get messy
+
+import model.Pet;
+
 public class Display {
 
     // static = you call it on the class itself, no new Display() needed (same as showMenu)

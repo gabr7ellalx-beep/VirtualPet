@@ -1,4 +1,6 @@
+package activities;
 import java.util.Scanner;
+import model.Pet;
 
 // feeding activity the pet picks a snack and gets xp
 public class Feed extends Activity {

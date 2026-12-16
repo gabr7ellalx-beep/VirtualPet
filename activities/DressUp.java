@@ -1,4 +1,6 @@
+package activities;
 import java.util.Scanner;
+import model.Pet;
 
 // dress up activity the pet can put on an outfit and get xp to level up the progress bar
 public class DressUp extends Activity {

@@ -1,5 +1,10 @@
+package activities;
+
 // parent class for everything the pet could possible do (dress up, feed etc)
 // abstract = we never make a plain Activity, only the specific ones
+
+import model.Pet;
+
 public abstract class Activity {
 
     private String name;     // what the activity is called - for example "Dress up"

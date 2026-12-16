@@ -1,4 +1,8 @@
+package test;
 // tests for the Pet class - one testing method for each thing we want to check
+
+import model.Pet;
+
 public class PetTest {
 
     

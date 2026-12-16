@@ -1,5 +1,11 @@
+package app;
 
+import activities.Activity;
+import activities.DressUp;
+import activities.Feed;
 import java.util.Scanner;
+import model.Pet;
+import view.Display;
 
 public class PetGame {
 
