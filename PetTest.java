@@ -65,6 +65,14 @@ static void testJustAboveLevelUp() {
     check("addXp says true", leveledUp);
 }
 
+    // TC-006 big xp gain - 250 xp should be level 3 with 50 xp left over
+    private static void testBigXpGain() {
+        System.out.println("TC-006 adding 250 xp levels up twice and keeps 50 xp");
+        Pet pet = new Pet("Test");
+        pet.addXp(250);
+        check("level is 3", pet.getLevel() == 3);
+        check("xp is 50", pet.getXp() == 50);
+    }
 
 
     // runs every test then prints the total
@@ -74,10 +82,13 @@ static void testJustAboveLevelUp() {
         testJustBelowLevelUp();
         testExactlyLevelUp();
         testJustAboveLevelUp();
+        testBigXpGain();
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
     }
+
+
 }
     
 
