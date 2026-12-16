@@ -3,6 +3,7 @@ package activities;
 // parent class for everything the pet could possible do (dress up, feed etc)
 // abstract = we never make a plain Activity, only the specific ones
 
+import java.util.Scanner;
 import model.Pet;
 
 public abstract class Activity {
@@ -23,6 +24,33 @@ public abstract class Activity {
 
     public int getXpReward() {
         return xpReward;
+    }
+
+    // shows a list of options and keeps asking till they pick a real number, then gives that number back
+    // protected = only Activity and the classes that extend it can use it
+    protected int pickOption(Scanner scanner, String question, String[] options) {
+        System.out.println(question);
+        for (int i = 0; i < options.length; i++) {
+            System.out.println((i + 1) + ") " + options[i]);
+        }
+
+        int choice = 0;
+        while (choice == 0) {
+            System.out.print("Enter 1-" + options.length + ": ");
+            String answer = scanner.nextLine();
+
+            // check the answer against every valid number
+            for (int i = 1; i <= options.length; i++) {
+                if (answer.equals("" + i)) {   // "" + i turns the number into text
+                    choice = i;
+                }
+            }
+
+            if (choice == 0) {
+                System.out.println("Oops, '" + answer + "' isn't an option.");
+            }
+        }
+        return choice;
     }
 
     // every activity has to write its own version of this

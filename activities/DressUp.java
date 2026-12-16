@@ -16,37 +16,17 @@ public class DressUp extends Activity {
     // our own version of the doActivity rule from Activity
     @Override
     public void doActivity(Pet pet) {
-        // show every outfit using a loop
-        System.out.println("Pick an outfit:");
-        for (int i = 0; i < outfits.length; i++) {
-            System.out.println((i + 1) + ") " + outfits[i]);
-        }
+        // pickOption is the shared method in Activity - shows the outfits, checks the answer and gives back the number they picked
+        int choice = pickOption(scanner, "Pick an outfit:", outfits);
 
-        // keep asking the player/user until they pick a real outfit number which is on the menu
-        int choice = 0;
-        while (choice == 0) {
-            System.out.print("Enter 1-" + outfits.length + ": ");
-            String answer = scanner.nextLine();
-
-            // check the answer against every valid number
-            for (int i = 1; i <= outfits.length; i++) {
-                if (answer.equals("" + i)) {   // "" + i turns the number into text
-                    choice = i;
-                }
-            }
-
-            if (choice == 0) {
-                System.out.println("Oops, '" + answer + "' isn't an option.");
-            }
-        }
         // outfits[choice - 1] - gets the chosen outfit from the array(minus 1 because arrays start at 0)
         System.out.println("Your pet puts on the " + outfits[choice - 1] + "! +" + getXpReward() + " XP");
-         // give the pet its xp to level up the progress bar and find out if it levelled up
-         boolean leveledUp = pet.addXp(getXpReward());  
-         if (leveledUp) {
+
+        // give the pet its xp to level up the progress bar and find out if it levelled up
+        boolean leveledUp = pet.addXp(getXpReward());
+        if (leveledUp) {
             System.out.println("Level up! " + pet);
-         }
-         System.out.println(pet.getProgressBar()); //show the progress bar after every outfit
-         
+        }
+        System.out.println(pet.getProgressBar()); //show the progress bar after every outfit
     }
 }
