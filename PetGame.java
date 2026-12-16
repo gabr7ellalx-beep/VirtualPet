@@ -5,7 +5,8 @@ public class PetGame {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
+        
+        Display.showBanner(); //running and adding the banner from Display.java
         System.out.println("Please enter your name: ");
         String playerName = scanner.nextLine();
 
