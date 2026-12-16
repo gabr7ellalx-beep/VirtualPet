@@ -33,14 +33,14 @@ public class Pet {
         return level;
     }
 
-    // adds xp to the pet and levels it up when it gets to 100 and now says whether it levelled up
+    // adds xp to the pet and levels it up as when it gets to 100 and now says whether it levelled up
     public boolean addXp(int amount) {
         boolean leveledUp = false; //starts with "no level up"
 
         this.xp = this.xp + amount;
 
-        // if the xp is more than 100 or equal, level up and keep the extra xp as part of the next level
-        if (this.xp >= 100) {
+        // while the xp is more than 100 or equal, level up and keep the extra xp as part of the next level
+        while (this.xp >= 100) {
             this.level = this.level + 1;
             this.xp = this.xp - 100;
             leveledUp = true; // to remember that it has levelled up
