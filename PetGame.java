@@ -21,7 +21,8 @@ public class PetGame {
         // menu loop keeps going until the user picks 4
         int choice;
         do {
-            showMenu();
+            Display.showStatus(myPet); // Show the pet's status before displaying the menu
+            Display.showMenu(); // menu now lives in display
             choice = getChoice(scanner);
 
             // switch = do something different for each number
@@ -33,8 +34,7 @@ public class PetGame {
                     feed.doActivity(myPet);   // Feed runs its own snack code
                     break;
                 case 3:
-                    System.out.println(myPet); // shows name, level and xp
-                    System.out.println(myPet.getProgressBar());   // the bar
+                    Display.showComingSoon(); // Memory game isn't built yet
                     break;
                 case 4:
                     System.out.println("Bye " + playerName + "!");   // exit message
@@ -53,6 +53,7 @@ public class PetGame {
         // keep on asking till they pick either valid options(1 or 2 or 3)
         String nameOption;
         do {
+            System.out.println(); //gap
             System.out.println("How would you like to name your pet?");
             System.out.println("1) Type my own name");
             System.out.println("2) Generate a random name");
@@ -157,16 +158,6 @@ public class PetGame {
         return chosenList[nameChoice - 1];
     }
 
-    // just prints the menu so main doesnt get messy
-    //a method
-    private static void showMenu() {
-        System.out.println();
-        System.out.println("What do you want to do?");
-        System.out.println("1) Dress up");
-        System.out.println("2) Feed");
-        System.out.println("3) Check progress");
-        System.out.println("4) Quit");
-    }
 
     // keeps asking till they type 1-4, then turns it into a number
     // a method
