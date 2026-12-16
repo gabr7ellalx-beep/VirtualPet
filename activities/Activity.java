@@ -26,7 +26,7 @@ public abstract class Activity {
         return xpReward;
     }
 
-    // shows a list of options and keeps asking till they pick a real number, then gives that number back
+        // shows a list of options and keeps asking till they pick a real number, then gives that number back
     // protected = only Activity and the classes that extend it can use it
     protected int pickOption(Scanner scanner, String question, String[] options) {
         System.out.println(question);
@@ -39,14 +39,18 @@ public abstract class Activity {
             System.out.print("Enter 1-" + options.length + ": ");
             String answer = scanner.nextLine();
 
-            // check the answer against every valid number
-            for (int i = 1; i <= options.length; i++) {
-                if (answer.equals("" + i)) {   // "" + i turns the number into text
-                    choice = i;
-                }
-            }
+            // try to turn the text into a number - if its not a number java throws an exception and we catch it
+            try {
+                int number = Integer.parseInt(answer.trim());
 
-            if (choice == 0) {
+                // a number is not enough, it also has to be on the list
+                if (number >= 1 && number <= options.length) {
+                    choice = number;
+                } else {
+                    System.out.println("Oops, '" + answer + "' isn't an option.");
+                }
+            } catch (NumberFormatException e) {
+                // runs if the answer wasnt a whole number at all (letters, 2.5, nothing typed, a huge number)
                 System.out.println("Oops, '" + answer + "' isn't an option.");
             }
         }
