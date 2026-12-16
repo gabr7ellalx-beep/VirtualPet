@@ -10,7 +10,7 @@ public class PetGame {
         String playerName = scanner.nextLine();
 
         System.out.println("Hello, welcome " + playerName + "!");
-        String petName = choosePetName(scanner); 
+        String petName = choosePetName(scanner);
 
         Pet myPet = new Pet(petName);
         System.out.println("Meet your new pet: " + myPet);
@@ -43,50 +43,118 @@ public class PetGame {
 
         scanner.close();
     }
+
     //asks how the player wants to name their pet and returns it bck
     private static String choosePetName(Scanner scanner) {
-    // the name the user can pick from if they want a random name
-    String[] randomNames = {"Mochi", "Biscuit", "Pickles", "Cupboard", "Nibbles",  "Nuggetron", "Beans", "Pudding", "Bali", "Gavin", "Yorky", "Krispy"};
+        // the name the user can pick from if they want a random name
+        String[] randomNames = {"Mochi", "Biscuit", "Pickles", "Cupboard", "Nibbles", "Nuggetron", "Beans", "Pudding", "Bali", "Gavin", "Yorky", "Krispy"};
 
-    // keep on asking till they pick either valid options(1 or 2)
-    String nameOption;
-    do {
-        System.out.println("How would you like to name your pet?");
-        System.out.println("1) Type my own name");
-        System.out.println("2) Generate a random name");
-        System.out.print("Enter 1-2: ");
-        nameOption = scanner.nextLine();
-
-        // tell them if its not 1 or 2
-        if (!(nameOption.equals("1") || nameOption.equals("2"))) {
-            System.out.println("Oops, sorry '" + nameOption + "' isn't an option.");
-}
-    } while (!(nameOption.equals("1") || nameOption.equals("2")));
-
-    // option 1 = typing their name themselves
-    if (nameOption.equals("1")){
-        System.out.println("What would you like to name your pet?");
-        return scanner.nextLine(); //returns the name back that the user typed
-    }
-    // option 2 = If they want a random name generated
-    String chosenName;
-    String answer;
-    do {
-        // random number for the array position - same idea as Math.random() in the slides
-        int randomIndex = (int)(Math.random() * randomNames.length);
-        chosenName = randomNames[randomIndex];
-        System.out.println("How about " + chosenName + "?");
-
-        // Keep prompting till they say(type) yes or no
+        // keep on asking till they pick either valid options(1 or 2 or 3)
+        String nameOption;
         do {
-            System.out.println("Are you happy with this name? Please type [YES/NO] to confirm: ");
-            answer = scanner.nextLine();
-        } while (!(answer.equalsIgnoreCase("yes") || answer.equalsIgnoreCase("no"))); // equalsIgnoreCase = capitals dont matter
-     } while (answer.equalsIgnoreCase("no"));   // no = pick another one
+            System.out.println("How would you like to name your pet?");
+            System.out.println("1) Type my own name");
+            System.out.println("2) Generate a random name");
+            System.out.println("3) Pick a name from a category");
+            System.out.print("Enter 1-3: ");
+            nameOption = scanner.nextLine();
 
-     return chosenName; // yes = return the name back to the mainy
+            // tell them if its not 1 or 2 or 3
+            if (!(nameOption.equals("1") || nameOption.equals("2") || nameOption.equals("3"))) {
+                System.out.println("Oops, sorry '" + nameOption + "' isn't an option.");
+            }
+        } while (!(nameOption.equals("1") || nameOption.equals("2") || nameOption.equals("3")));
+
+        // option 1 = typing their name themselves
+        if (nameOption.equals("1")) {
+            System.out.println("What would you like to name your pet?");
+            return scanner.nextLine(); //returns the name back that the user typed
+        }
+        // option 3 = If they want to pick a name from a category
+        if (nameOption.equals("3")) {
+            return pickFromCategory(scanner);
+        }
+        // option 2 = If they want a random "normal" name generated for them
+        String chosenName;
+        String answer;
+        do {
+            // random number for the array position - same idea as Math.random() in the slides
+            int randomIndex = (int) (Math.random() * randomNames.length);
+            chosenName = randomNames[randomIndex];
+            System.out.println("How about " + chosenName + "?");
+
+            // Keep prompting till they say(type) yes or no
+            do {
+                System.out.println("Are you happy with this name? Please type [YES/NO] to confirm: ");
+                answer = scanner.nextLine();
+            } while (!(answer.equalsIgnoreCase("yes") || answer.equalsIgnoreCase("no"))); // equalsIgnoreCase = capitals dont matter
+        } while (answer.equalsIgnoreCase("no"));   // no = pick another one
+
+        return chosenName; // yes = return the name back to the mainy
+
     }
 
+    //asks till they type a whole number from 1 to max, then gives it back
+    private static int askForNumber(Scanner scanner, int max) {
+        int number = 0;
+        while (number == 0) {
+            System.out.print("Enter 1-" + max + ": ");
+            String answer = scanner.nextLine();
+
+            // check the answer against every number that's allowed
+            for (int i = 1; i <= max; i++) {
+                if (answer.equals("" + i)) {   // "" + i turns the number into text
+                    number = i;
+                }
+            }
+            if (number == 0) {
+                System.out.println("Oops, sorry '" + answer + "' isn't an option.");
+            }
+        }
+
+        return number;
+
+    }
+
+    // the user picks a category then can pick a name from it and then the name gets sent back
+    private static String pickFromCategory(Scanner scanner) {
+        // the category titles - same order as the rows in categoryNames
+        String[] categories = {"Kids' favourites", "Superheroes", "TV legends", "Movie icons", "Football stars",
+            "Snack attack", "Cosy vibes", "Space cadets", "Chaos goblins"};
+
+        // 2D array = a list of lists - one row of names for each category - kind of like "Along the corridor,up the stairs"
+        //list has to be declared first before it can be used in the code below
+        String[][] categoryNames = {
+            {"Bluey", "Peppa", "Elmo", "Paddington", "Woody"},
+            {"Batman", "Superman", "Spiderman", "Thor", "Hulk"},
+            {"Homer", "Tyrion", "Chandler", "Eleven", "Sheldon"},
+            {"Shrek", "Simba", "Yoda", "Gandalf", "Jack Sparrow"},
+            {"Rooney", "Ronaldo", "Messi", "Haaland", "Beckham"},
+            {"Waffles", "Noodle", "Pickle", "Cupcake", "Nugget"},
+            {"Cocoa", "Marshmallow", "Toast", "Latte", "Blanket"},
+            {"Comet", "Nebula", "Stardust", "Orbit", "Zoomie"},
+            {"Cupboard", "Nuggetron", "Gavin", "Krispy", "Yorky"}
+        };
+
+        // show them categories and let them pick one
+        System.out.println("Pick a category:");
+        for (int i = 0; i < categories.length; i++) {
+            System.out.println((i + 1) + ") " + categories[i]);
+        }
+        int categoryChoice = askForNumber(scanner, categories.length);
+
+        // minus 1 because arrays start at 0 - grabs the right row
+        String[] chosenList = categoryNames[categoryChoice - 1];
+
+        // show the possible names available in that category and let them pick one
+        System.out.println("Pick a name from " + categories[categoryChoice - 1] + ":");
+        for (int i = 0; i < chosenList.length; i++) {
+            System.out.println((i + 1) + ") " + chosenList[i]);
+        }
+        int nameChoice = askForNumber(scanner, chosenList.length);
+
+        return chosenList[nameChoice - 1];
+    }
 
     // just prints the menu so main doesnt get messy
     //a method
