@@ -2,12 +2,14 @@ package activities;
 
 // parent class for everything the pet could possible do (dress up, feed etc)
 // abstract = we never make a plain Activity, only the specific ones
-
 import java.util.Scanner;
 import model.Pet;
 
+// abstract because we never make just a plain Activity - only DressUp/Feed/Quiz/QuizBoard and they each have/do their own doActivity
+// the stuff they all have (name, xp, pickOption) is kept here so i only had to write it once
 public abstract class Activity {
 
+    // *OOP* private so other classes cant change these directly, they have to use the getters (encapsulation)
     private String name;     // what the activity is called - for example "Dress up"
     private int xpReward;    // how much xp the pet gets for doing the task
 
@@ -26,8 +28,9 @@ public abstract class Activity {
         return xpReward;
     }
 
-        // shows a list of options and keeps asking till they pick a real number, then gives that number back
-    // protected = only Activity and the classes that extend it can use it
+    // shows a list of options and keeps asking till they pick a real number, then gives that number back
+    // protected = so only Activity and the other classes that extend it can use it but the rest of the game cant
+    // its in the parent so they all share it, instead of copy pasting the same checking loop into every one
     protected int pickOption(Scanner scanner, String question, String[] options) {
         System.out.println(question);
         for (int i = 0; i < options.length; i++) {
@@ -56,7 +59,8 @@ public abstract class Activity {
         }
         return choice;
     }
-
+ 
+    // *OOP* abstract method = no code here, every child has to write its own version (this is what makes the polymorphism work)
     // every activity has to write its own version of this
     public abstract void doActivity(Pet pet);
 }

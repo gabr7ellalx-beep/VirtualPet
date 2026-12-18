@@ -3,12 +3,13 @@ import java.util.Scanner;
 import model.Pet;
 import view.Display;
 
+// *OOP* inheritance - QuizBoard is an Activity so it gets the name, xp and pickOption from Activity
 // quiz board game - jeopardy inspired, pick a category and how many points(xp) you want then answer the question
 public class QuizBoard extends Activity {
 
     private Scanner scanner;   // for reading the players/users answers
 
-        private String[] categories = {"Pets", "Food", "Fun", "Sports"};   // the columns on the board (needs to be under 8 letters)
+    private String[] categories = {"Pets", "Food", "Fun", "Sports"};   // the columns on the board (needs to be under 8 letters)
     private int[] values = {10, 30, 50};   // xp for each row - harder = the more xp
     private String[] valueNames = {"Easy - 10 XP", "Medium - 30 XP", "Hard - 50 XP"};   // for showing the choices
 
@@ -47,6 +48,7 @@ public class QuizBoard extends Activity {
     };
     // the number of the right answer for each question asked to user (1-3)
     private int[] correctAnswers = {3, 2, 1, 3, 2, 3, 3, 2, 2, 2, 3, 1};
+    
     public QuizBoard(Scanner scanner) {
         super("Quiz board", 50);   // 50 = the most xp you can get from one question
         this.scanner = scanner;
@@ -56,15 +58,15 @@ public class QuizBoard extends Activity {
     @Override
     public void doActivity(Pet pet) {
         // if every square has been used then reset the board so it can be played again
-        boolean allreadyUsed = true;
+        boolean alreadyUsed = true;
         for (int c = 0; c < categories.length; c++) {
             for (int v = 0; v < values.length; v++) {
                 if (!used[c][v]) {
-                    allreadyUsed = false;
+                    alreadyUsed = false;
                 }
             }
         }
-        if (allreadyUsed) {
+        if (alreadyUsed) {
             for (int c = 0; c < categories.length; c++) {
                 for (int v = 0; v < values.length; v++) {
                     used[c][v] = false;
@@ -88,6 +90,7 @@ public class QuizBoard extends Activity {
         used[category][row] = true;   // that square is gone now
 
         // working out which question goes with the square they picked and ask it to the user
+        // one long list of questions instead of a 3D array - category * 3 + row works out which question it is
         int questionNumber = category * 3 + row;
         int answer = pickOption(scanner, questions[questionNumber], options[questionNumber]);
 

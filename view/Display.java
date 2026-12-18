@@ -35,16 +35,6 @@ public class Display {
         printBorder();
     }
 
-    // little error box for the memory game that isnt built yet
-    public static void showComingSoon() {
-        System.out.println();
-        printBorder();
-        printLine("   (x_x)  Uh oh!");
-        printLine("Memory game is coming soon.");
-        printLine("Pick something else for now!");
-        printBorder();
-    }
-
     // shows the level roadmap - which outfits are unlocked and what they can unlock next
     public static void showRoadmap(Pet pet, String[] outfits, int[] outfitLevels) {
         System.out.println();

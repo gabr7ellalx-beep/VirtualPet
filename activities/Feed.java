@@ -1,7 +1,9 @@
 package activities;
+
 import java.util.Scanner;
 import model.Pet;
 
+// *OOP* inheritance - Feed is an Activity so it gets the name, xp and pickOption from Activity
 // feeding activity the pet picks a snack and gets xp
 public class Feed extends Activity {
 

@@ -9,11 +9,17 @@ import java.util.Scanner;
 import model.Pet;
 import view.Display;
 
+// app = starts the game
+// model = the pet + xp rules
+// activities = the things you can do
+// view = the way it looks
+// test = PetTest
+// split it up so changing how it looks doesnt mess with the game rules
 public class PetGame {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        
+
         Display.showBanner(); //running and adding the banner from Display.java
         System.out.println("Please enter your name: ");
         String playerName = scanner.nextLine();
@@ -24,6 +30,7 @@ public class PetGame {
         Pet myPet = new Pet(petName);
         System.out.println("Meet your new pet: " + myPet);
 
+        // *OOP* polymorphism - feed, quiz and quizBoard are all Activity variables but doActivity does something different for each one
         DressUp dressUp = new DressUp(scanner);   // DressUp type (not Activity) so the roadmap can use its outfit getters
         Activity feed = new Feed(scanner);   // another Activity variable this time holding a Feed
         Activity quiz = new Quiz(scanner);   // one holding a Quiz
@@ -93,9 +100,18 @@ public class PetGame {
 
         // option 1 = typing their name themselves
         if (nameOption.equals("1")) {
-            System.out.println("What would you like to name your pet?");
-            return scanner.nextLine(); //returns the name back that the user typed
+            String typedName;
+            // keep asking if they just press enter or only type spaces, trim() cuts the spaces off
+            do {
+                System.out.println("What would you like to name your pet?");
+                typedName = scanner.nextLine();
+                if (typedName.trim().isEmpty()) {
+                    System.out.println("Oops, your pet needs a name!");
+                }
+            } while (typedName.trim().isEmpty());
+            return typedName;   // returns the name back that the user typed
         }
+
         // option 3 = If they want to pick a name from a category
         if (nameOption.equals("3")) {
             return pickFromCategory(scanner);
@@ -116,7 +132,7 @@ public class PetGame {
             } while (!(answer.equalsIgnoreCase("yes") || answer.equalsIgnoreCase("no"))); // equalsIgnoreCase = capitals dont matter
         } while (answer.equalsIgnoreCase("no"));   // no = pick another one
 
-        return chosenName; // yes = return the name back to the mainy
+        return chosenName; // yes = return the name back to the main
 
     }
 
@@ -182,7 +198,6 @@ public class PetGame {
         return chosenList[nameChoice - 1];
     }
 
-
     // keeps asking till they type 1-5, then turns it into a number
     // a method
     private static int getChoice(Scanner scanner) {
@@ -193,7 +208,7 @@ public class PetGame {
             answer = scanner.nextLine();   // text first so abc cant crash it
 
             // work out if the answer is ok and save it
-            valid = answer.equals("1") || answer.equals("2") || answer.equals("3") || answer.equals("4")|| answer.equals("5");
+            valid = answer.equals("1") || answer.equals("2") || answer.equals("3") || answer.equals("4") || answer.equals("5");
 
             //if input is not valid tell the user why
             if (!valid) {
@@ -201,6 +216,6 @@ public class PetGame {
             }
         } while (!valid); //keep asking until they give a valid number input displayed in the menu
 
-        return Integer.parseInt(answer);   // converting the string type to an integer and returning itnow that we know it's 1-4
+        return Integer.parseInt(answer);   // converting the string type to an integer and returning it now that we know it's 1-5
     }
 }

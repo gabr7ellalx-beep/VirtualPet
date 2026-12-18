@@ -2,14 +2,15 @@ package model;
 
 public class Pet {
 
-    //The three things my pet will remember
+    // *OOP* private so nothing else can change the xp or level directly, they have to go through addXp (encapsulation)
+    // The three things my pet will remember
     private String name; //text
     private int xp; //integer
     private int level; //integer
 
-    //The constructor will run once when a new pet is made
-    //Sets the starting values
-    // a constructor(a special type of method)
+    // The constructor will run once when a new pet is made
+    // Sets the starting values
+    // A constructor(a special type of method)
     public Pet(String name) {
 
         this.name = name; //name given
@@ -25,7 +26,7 @@ public class Pet {
 
     }
 
-    // Adding getters so the tests can read/access the private fields
+        // getters so the tests and the display can read the private fields
     public int getXp() {
         return xp;
     }
@@ -41,6 +42,7 @@ public class Pet {
         this.xp = this.xp + amount;
 
         // while the xp is more than 100 or equal, level up and keep the extra xp as part of the next level
+        // this was an if before but the 250 xp test (TC-006) failed cos it only levelled up once, changed it to a while
         while (this.xp >= 100) {
             this.level = this.level + 1;
             this.xp = this.xp - 100;
