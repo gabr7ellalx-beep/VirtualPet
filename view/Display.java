@@ -80,6 +80,43 @@ public class Display {
         printBorder();
     }
 
+    // draws the quiz board - categories along the top, points underneath, used squares show as --
+    public static void showQuizBoard(String[] categories, int[] values, boolean[][] used) {
+        System.out.println();
+        printBorder();
+        printLine("QUIZ BOARD");
+        printBorder();
+
+        // top row = the categories
+        String header = "";
+        for (int c = 0; c < categories.length; c++) {
+            header = header + pad(categories[c], 10);
+        }
+        printLine(header);
+
+        // one row for each points value
+        for (int v = 0; v < values.length; v++) {
+            String row = "";
+            for (int c = 0; c < categories.length; c++) {
+                if (used[c][v]) {
+                    row = row + pad("--", 10);
+                } else {
+                    row = row + pad("" + values[v], 10);
+                }
+            }
+            printLine(row);
+        }
+        printBorder();
+    }
+
+    // adds spaces on the end till the text is the width we want so the columns line up
+    private static String pad(String text, int width) {
+        while (text.length() < width) {
+            text = text + " ";
+        }
+        return text;
+    }
+
     // the top and bottom line of a box
     private static void printBorder() {
         System.out.println("+--------------------------------+");

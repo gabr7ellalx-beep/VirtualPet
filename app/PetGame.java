@@ -3,10 +3,11 @@ package app;
 import activities.Activity;
 import activities.DressUp;
 import activities.Feed;
+import activities.Quiz;
+import activities.QuizBoard;
 import java.util.Scanner;
 import model.Pet;
 import view.Display;
-import activities.Quiz;
 
 public class PetGame {
 
@@ -26,6 +27,8 @@ public class PetGame {
         DressUp dressUp = new DressUp(scanner);   // DressUp type (not Activity) so the roadmap can use its outfit getters
         Activity feed = new Feed(scanner);   // another Activity variable this time holding a Feed
         Activity quiz = new Quiz(scanner);   // one holding a Quiz
+        Activity quizBoard = new QuizBoard(scanner);   // the jeopardy style one
+
         // menu loop keeps going until the user picks 5
         int choice;
         do {
@@ -41,11 +44,20 @@ public class PetGame {
                 case 2:
                     feed.doActivity(myPet);   // Feed runs its own snack code
                     break;
-                                case 3:
-                    quiz.doActivity(myPet);   // Quiz runs its own question code
+                case 3:
+                    // two types of quizzes to pick from - both are Activity so can call doActivity on either of them
+                    System.out.println("Which quiz do you want to play?");
+                    System.out.println("1) Quick quiz");
+                    System.out.println("2) Quiz board - *Jeopardy inspired :)*");
+                    int quizChoice = askForNumber(scanner, 2);
+                    if (quizChoice == 1) {
+                        quiz.doActivity(myPet);
+                    } else {
+                        quizBoard.doActivity(myPet);
+                    }
                     break;
                 case 4:
-                    // roadmap needs the outfits and the level each one unlocks at so we get them from dressUp
+                    // the roadmap needs the outfits and the level each one would unlock at so we get them from dressUp
                     Display.showRoadmap(myPet, dressUp.getOutfits(), dressUp.getOutfitLevels());
                     break;
                 case 5:
@@ -57,7 +69,7 @@ public class PetGame {
         scanner.close();
     }
 
-    //asks how the player wants to name their pet and returns it bck
+    //asks how the player wants to name their pet and returns it back
     private static String choosePetName(Scanner scanner) {
         // the name the user can pick from if they want a random name
         String[] randomNames = {"Mochi", "Biscuit", "Pickles", "Cupboard", "Nibbles", "Nuggetron", "Beans", "Pudding", "Bali", "Gavin", "Yorky", "Krispy"};
