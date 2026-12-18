@@ -90,7 +90,7 @@ public class Display {
         // top row = the categories
         String header = "";
         for (int c = 0; c < categories.length; c++) {
-            header = header + pad(categories[c], 10);
+            header = header + pad(categories[c], 7);
         }
         printLine(header);
 
@@ -99,9 +99,9 @@ public class Display {
             String row = "";
             for (int c = 0; c < categories.length; c++) {
                 if (used[c][v]) {
-                    row = row + pad("--", 10);
+                    row = row + pad("--", 7);
                 } else {
-                    row = row + pad("" + values[v], 10);
+                    row = row + pad("" + values[v], 7);
                 }
             }
             printLine(row);

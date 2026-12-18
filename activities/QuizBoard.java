@@ -8,14 +8,14 @@ public class QuizBoard extends Activity {
 
     private Scanner scanner;   // for reading the players/users answers
 
-    private String[] categories = {"Pets", "Food", "Fun"};   // the columns on the board (needs to be under 10 letters)
+        private String[] categories = {"Pets", "Food", "Fun", "Sports"};   // the columns on the board (needs to be under 8 letters)
     private int[] values = {10, 30, 50};   // xp for each row - harder = the more xp
     private String[] valueNames = {"Easy - 10 XP", "Medium - 30 XP", "Hard - 50 XP"};   // for showing the choices
 
     // true = that square has been used already. [category][points row]
-    private boolean[][] used = new boolean[3][3];
+    private boolean[][] used = new boolean[4][3];
 
-    // 9 questions, 3 for each category (easy, medium, hard)
+    // 12 questions, 3 for each category (easy, medium, hard)
     // question number = category * 3 + points row, e.g. Food + Medium = 1 * 3 + 1 = 4
     private String[] questions = {
         "What does a cat say?",                                // Pets easy
@@ -26,7 +26,10 @@ public class QuizBoard extends Activity {
         "Which spice comes from the crocus flower?",           // Food hard
         "What colour do you get from mixing red and white?",   // Fun easy
         "How many legs does a spider have?",                   // Fun medium
-        "How many hearts does an octopus have?"                // Fun hard
+        "How many hearts does an octopus have?",               // Fun hard
+        "How many players are on the pitch for one football team?",   // Sports easy
+        "How many rings are on the Olympic flag?",             // Sports medium
+        "In tennis, what is a score of zero called?"           // Sports hard
     };
     private String[][] options = {
         {"Woof", "Moo", "Meow"},
@@ -37,11 +40,13 @@ public class QuizBoard extends Activity {
         {"Paprika", "Turmeric", "Saffron"},
         {"Green", "Purple", "Pink"},
         {"6", "8", "10"},
-        {"1", "3", "5"}
+        {"1", "3", "5"},
+        {"9", "11", "13"},
+        {"4", "6", "5"},
+        {"Love", "Nil", "Zilch"}
     };
     // the number of the right answer for each question asked to user (1-3)
-    private int[] correctAnswers = {3, 2, 1, 3, 2, 3, 3, 2, 2};
-
+    private int[] correctAnswers = {3, 2, 1, 3, 2, 3, 3, 2, 2, 2, 3, 1};
     public QuizBoard(Scanner scanner) {
         super("Quiz board", 50);   // 50 = the most xp you can get from one question
         this.scanner = scanner;
