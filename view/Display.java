@@ -29,8 +29,9 @@ public class Display {
         printBorder();
         printLine("1) Dress up");
         printLine("2) Feed");
-        printLine("3) Memory game (coming soon)");
-        printLine("4) Quit");
+        printLine("3) Quiz");
+        printLine("4) Level roadmap");
+        printLine("5) Quit");
         printBorder();
     }
 
@@ -44,6 +45,40 @@ public class Display {
         printBorder();
     }
 
+    // shows the level roadmap - which outfits are unlocked and what they can unlock next
+    public static void showRoadmap(Pet pet, String[] outfits, int[] outfitLevels) {
+        System.out.println();
+        printBorder();
+        printLine("      LEVEL ROADMAP");
+        printBorder();
+        printLine("Your pet is level " + pet.getLevel());
+        printBorder();
+
+        // go through every outfit and tick it if the pet is at a high enough level
+        int nextLevel = 0;   // 0 means they have nothing else left to unlock
+        for (int i = 0; i < outfits.length; i++) {
+            if (pet.getLevel() >= outfitLevels[i]) {
+                printLine("[x] Lv " + outfitLevels[i] + ": " + outfits[i]);
+            } else {
+                printLine("[ ] Lv " + outfitLevels[i] + ": " + outfits[i]);
+                // keep the lowest locked level, thats the next one they unlock
+                if (nextLevel == 0 || outfitLevels[i] < nextLevel) {
+                    nextLevel = outfitLevels[i];
+                }
+            }
+        }
+        printBorder();
+
+        if (nextLevel == 0) {
+            printLine("Everything is unlocked!");
+        } else {
+            // each level is 100 xp so work out how much xp is left till the next unlock
+            int xpToGo = (nextLevel - pet.getLevel()) * 100 - pet.getXp();
+            printLine("Next unlock: level " + nextLevel);
+            printLine(xpToGo + " XP to go");
+        }
+        printBorder();
+    }
 
     // the top and bottom line of a box
     private static void printBorder() {

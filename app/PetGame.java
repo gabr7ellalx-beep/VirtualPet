@@ -6,6 +6,7 @@ import activities.Feed;
 import java.util.Scanner;
 import model.Pet;
 import view.Display;
+import activities.Quiz;
 
 public class PetGame {
 
@@ -22,9 +23,10 @@ public class PetGame {
         Pet myPet = new Pet(petName);
         System.out.println("Meet your new pet: " + myPet);
 
-        Activity dressUp = new DressUp(scanner);   // an activity variable holding a DressUp
+        DressUp dressUp = new DressUp(scanner);   // DressUp type (not Activity) so the roadmap can use its outfit getters
         Activity feed = new Feed(scanner);   // another Activity variable this time holding a Feed
-        // menu loop keeps going until the user picks 4
+        Activity quiz = new Quiz(scanner);   // one holding a Quiz
+        // menu loop keeps going until the user picks 5
         int choice;
         do {
             Display.showStatus(myPet); // Show the pet's status before displaying the menu
@@ -39,14 +41,18 @@ public class PetGame {
                 case 2:
                     feed.doActivity(myPet);   // Feed runs its own snack code
                     break;
-                case 3:
-                    Display.showComingSoon(); // Memory game isn't built yet
+                                case 3:
+                    quiz.doActivity(myPet);   // Quiz runs its own question code
                     break;
                 case 4:
+                    // roadmap needs the outfits and the level each one unlocks at so we get them from dressUp
+                    Display.showRoadmap(myPet, dressUp.getOutfits(), dressUp.getOutfitLevels());
+                    break;
+                case 5:
                     System.out.println("Bye " + playerName + "!");   // exit message
                     break;
             }
-        } while (choice != 4);
+        } while (choice != 5);
 
         scanner.close();
     }
@@ -165,17 +171,17 @@ public class PetGame {
     }
 
 
-    // keeps asking till they type 1-4, then turns it into a number
+    // keeps asking till they type 1-5, then turns it into a number
     // a method
     private static int getChoice(Scanner scanner) {
         String answer;
         boolean valid;
         do {
-            System.out.print("Enter 1-4: ");
+            System.out.print("Enter 1-5: ");
             answer = scanner.nextLine();   // text first so abc cant crash it
 
             // work out if the answer is ok and save it
-            valid = answer.equals("1") || answer.equals("2") || answer.equals("3") || answer.equals("4");
+            valid = answer.equals("1") || answer.equals("2") || answer.equals("3") || answer.equals("4")|| answer.equals("5");
 
             //if input is not valid tell the user why
             if (!valid) {
